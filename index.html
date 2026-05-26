@@ -1,0 +1,809 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-themes="corporate-clean,minimal-white,arctic-cool,xiaohongshu-white,tokyo-night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第6讲｜从创意到成片的 AI 视频生产流程</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" id="theme-link" href="assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="assets/animations/animations.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tpl-aigc-flow-v2">
+<div class="deck">
+
+<section class="slide" data-title="封面">
+  <div class="topline"><span>MODULE 01 / LECTURE 06</span><span>AI VIDEO PRODUCTION FLOW</span></div>
+  <div class="layout-two wide-left">
+    <div>
+      <p class="kicker">第6讲｜从创意到成片</p>
+      <h1 class="h1" data-anim="rise-in">AI 视频生产流程<br><span class="gradient">从想法到可交付成片</span></h1>
+      <p class="lede mt-m">这节课把“写一句提示词等结果”升级成可复用的项目流程：目标、选题、脚本、分镜、关键帧、视频、音频、交付。</p>
+      <div class="pill-row" data-anim="stagger-list">
+        <span class="tag blue">目标定位</span><span class="tag">选题</span><span class="tag amber">脚本</span><span class="tag">分镜</span><span class="tag green">关键帧</span><span class="tag">图生视频</span><span class="tag">音频</span><span class="tag blue">交付</span>
+      </div>
+      <div class="button-row">
+        <button class="action" data-open-modal="modal-skincare">查看护肤品案例图</button>
+        <button class="action" data-open-modal="modal-jiangnan">查看文旅案例图</button>
+      </div>
+    </div>
+    <div class="hero-collage" data-anim="fade-left">
+      <div class="hero-photo big"><img src="images/case-skincare.png" alt="护肤品广告关键帧"><span class="photo-label">产品广告：先关键帧</span></div>
+      <div class="hero-photo"><img src="images/case-jiangnan.png" alt="江南古镇文旅关键帧"><span class="photo-label">文旅宣传</span></div>
+      <div class="hero-photo"><img src="images/case-studio-bg.png" alt="口播背景关键帧"><span class="photo-label">口播背景</span></div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>微墨 AIGC 视频生成实战课</span><span class="slide-number" data-current="1" data-total="22"></span></div>
+  <aside class="notes"><p>这一版重点改成图文并茂的浅色课件。开场先让学员看到真实案例画面：产品广告、文旅宣传和口播背景。后面每一步都围绕“怎么从想法推进到这些可交付画面”展开。</p></aside>
+</section>
+
+<section class="slide" data-title="为什么不能直接生成">
+  <div class="topline"><span>01 / PROBLEM</span><span>先规划，再生成</span></div>
+  <p class="kicker">新手误区</p>
+  <h2 class="h2">直接输入一句话，通常只能得到零散素材。</h2>
+  <div class="compare">
+    <div class="panel bad" data-anim="fade-right">
+      <h3>不推荐</h3>
+      <div class="prompt-box">做一个高级产品广告视频。</div>
+      <p class="lede mt-m">主题、画面、镜头、风格、比例、声音都没定义，模型只能自由发挥。</p>
+    </div>
+    <div class="panel good" data-anim="fade-left">
+      <h3>推荐</h3>
+      <div class="prompt-box">高端护肤品广告，16:9，白色瓶身位于大理石台面中央，柔和晨光，镜头缓慢推进，后期添加品牌文字。</div>
+      <p class="lede mt-m">目标、主体、场景、风格和镜头运动都清楚，结果更可控。</p>
+    </div>
+  </div>
+  <div class="info-grid" data-anim="stagger-list">
+    <div class="card mistake-card"><b>主题不清楚</b><p>不知道视频到底想表达什么。</p></div>
+    <div class="card mistake-card"><b>画面不可控</b><p>主体、场景、动作都容易随机。</p></div>
+    <div class="card mistake-card"><b>无法交付</b><p>只有片段，没有成片整理和版本。</p></div>
+  </div>
+  <div class="principle">核心原则：AI 视频不是先生成再碰运气，而是先规划，再生成；先拆镜头，再做视频。</div>
+  <div class="deck-footer"><span>Problem → Process</span><span class="slide-number" data-current="2" data-total="22"></span></div>
+  <aside class="notes"><p>这一页用对比说明为什么不能直接生成。左边是一句模糊愿望，右边是可以执行的生产描述。区别就在于：你有没有把目标、主体、场景、风格和镜头运动交代清楚。</p></aside>
+</section>
+
+<section class="slide" data-title="流程地图">
+  <div class="topline"><span>02 / TEN-STEP MAP</span><span>点击步骤查看产出</span></div>
+  <p class="kicker">完整流程地图</p>
+  <h2 class="h2">从想法到成片：10 个关键动作。</h2>
+  <div class="flow-grid" data-anim="stagger-list">
+    <button class="flow-btn active" data-step-title="01 明确目标" data-step-output="视频主题、用途、受众" data-step-tip="先确认视频给谁看、在哪里发布、希望传递什么。"><span>01</span><b>明确目标</b><p>主题、用途、受众</p></button>
+    <button class="flow-btn" data-step-title="02 选题定位" data-step-output="视频方向和内容类型" data-step-tip="判断选题是否适合 AI 生成，也是否适合目标用户观看。"><span>02</span><b>选题定位</b><p>方向和类型</p></button>
+    <button class="flow-btn" data-step-title="03 编写脚本" data-step-output="画面脚本或旁白文案" data-step-tip="把画面顺序和声音逻辑写清楚，不只写高级、好看。"><span>03</span><b>编写脚本</b><p>画面和旁白</p></button>
+    <button class="flow-btn" data-step-title="04 拆分分镜" data-step-output="每个镜头的画面设计" data-step-tip="一个镜头只完成一个任务，失败时只重做失败镜头。"><span>04</span><b>拆分分镜</b><p>镜头任务</p></button>
+    <button class="flow-btn" data-step-title="05 制作关键帧" data-step-output="人物图、产品图、场景图" data-step-tip="先把构图、主体和风格固定下来，再进入视频生成。"><span>05</span><b>制作关键帧</b><p>先定画面</p></button>
+    <button class="flow-btn" data-step-title="06 生成视频" data-step-output="文生视频或图生视频" data-step-tip="想快用文生，想稳用图生，商业交付优先先图后视频。"><span>06</span><b>生成视频</b><p>文生 / 图生</p></button>
+    <button class="flow-btn" data-step-title="07 失败修正" data-step-output="提示词修正版或参考图修正版" data-step-tip="一次只修改一个主要问题，保留成功版本。"><span>07</span><b>失败修正</b><p>版本迭代</p></button>
+    <button class="flow-btn" data-step-title="08 配音音乐" data-step-output="旁白、背景音乐、音效" data-step-tip="脚本、分镜、配音、音乐要同步设计。"><span>08</span><b>配音音乐</b><p>声画一体</p></button>
+    <button class="flow-btn" data-step-title="09 成片整理" data-step-output="素材命名、镜头排序、交付包" data-step-tip="把图片、视频、音频和提示词整理成项目文件。"><span>09</span><b>成片整理</b><p>项目交付</p></button>
+    <button class="flow-btn" data-step-title="10 复盘优化" data-step-output="模板和可复用经验" data-step-tip="把成功提示词和失败原因沉淀为下一次项目模板。"><span>10</span><b>复盘优化</b><p>方法复用</p></button>
+  </div>
+  <div class="detail-stage">
+    <div class="panel"><small>CURRENT STEP</small><strong id="stepTitle">01 明确目标</strong></div>
+    <div class="panel"><small>本阶段产出</small><strong id="stepOutput">视频主题、用途、受众</strong><p class="lede mt-s" id="stepTip">先确认视频给谁看、在哪里发布、希望传递什么。</p></div>
+  </div>
+  <div class="deck-footer"><span>选题 → 脚本 → 分镜 → 关键帧 → 视频 → 音频 → 成片</span><span class="slide-number" data-current="3" data-total="22"></span></div>
+  <aside class="notes"><p>这张流程地图是本讲主线。每个按钮都能点，点完下方会显示本阶段产出和提醒。讲课时可以让学员跟着点一遍，理解每一步不是概念，而是有明确交付物。</p></aside>
+</section>
+
+<section class="slide" data-title="声画一体案例">
+  <div class="topline"><span>03 / AUDIO-VISUAL CASE</span><span>企业宣传片：画面、配音、音乐、音效同步设计</span></div>
+  <p class="kicker">声画一体代表案例</p>
+  <h2 class="h2">科技企业宣传片：从一开始就同时设计画面和声音。</h2>
+  <div class="layout-two wide-right">
+    <div class="image-stage" data-anim="fade-right">
+      <img src="images/case-enterprise-av.png" alt="科技企业宣传片声画案例">
+      <div class="overlay-note"><b>关键画面</b><p class="dim">明亮科技公司中庭，玻璃空间、柔和晨光、轻微人物剪影，适合企业宣传片开场。</p></div>
+    </div>
+    <div>
+      <div class="md-prompt">## 企业宣传片声画一体提示词
+
+**画面 / Video**
+- 16:9，8 秒，现代科技公司玻璃中庭，明亮自然光，空间干净开阔。
+- 镜头从低速广角推进到中景，体现企业空间、秩序感和专业可信。
+- 允许远处出现轻微虚化员工剪影，但不要出现清晰人脸、具体文字、LOGO。
+
+**配音 / Voice Over**
+- 声线：稳重、清晰、专业，语速中等偏慢。
+- 文案方向：强调“技术让复杂流程变得清晰，让创意更快变成可交付成果”。
+
+**音乐 / BGM**
+- 风格：科技感、商务、温和向上；低频铺底 + 轻电子律动。
+- 情绪：专业、可信、开阔，不要过度激烈，不要抢配音。
+
+**音效 / SFX**
+- 轻微空间环境声、柔和转场声、低频科技氛围音。
+- 镜头推进时加入极轻的 whoosh，保持高级克制。</div>
+      <div class="button-row"><button class="action" data-open-modal="modal-enterprise-av">打开完整 Markdown 提示词</button></div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Audio + Visual = Complete Work</span><span class="slide-number" data-current="4" data-total="22"></span></div>
+  <aside class="notes"><p>这一页换成科技企业宣传片案例，避免和后面的咖啡、护肤品、文旅重复。重点是让学员看到：完整视频不是只有画面提示词，还要同步设计配音、音乐和音效。</p></aside>
+</section>
+
+<section class="slide" data-title="明确目标">
+  <div class="topline"><span>04 / STEP 01</span><span>目标决定制作方法</span></div>
+  <div class="layout-two wide-right">
+    <div>
+      <p class="kicker">第一步：明确视频目标</p>
+      <h2 class="h2">目标不是填空题，而是后续所有制作决策的约束条件。</h2>
+      <p class="lede mt-m">先明确受众、平台、主体、比例、字幕、LOGO 和情绪方向，提示词、分镜和模型选择才不会散。</p>
+      <div class="button-row">
+        <button class="action" data-open-modal="modal-target-table">打开目标定位表</button>
+        <button class="action" data-open-modal="modal-studio">查看口播背景案例</button>
+      </div>
+      <div class="principle">目标不清楚，后面的提示词、分镜、模型选择都会变得混乱。</div>
+    </div>
+    <div>
+      <div class="target-grid">
+        <div class="card target-card"><b>产品广告</b><p>产品稳定、质感高级、画面干净。</p></div>
+        <div class="card target-card"><b>文旅宣传</b><p>场景优美、氛围明确、镜头缓慢。</p></div>
+        <div class="card target-card"><b>企业宣传</b><p>专业可信、科技商务、适合后期加字幕。</p></div>
+        <div class="card target-card"><b>口播背景</b><p>背景干净、有留白、不抢主体。</p></div>
+      </div>
+      <div class="button-row">
+        <button class="action" data-open-modal="modal-studio">查看口播背景案例图</button>
+      </div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>目标不清楚，后面的提示词、分镜、模型选择都会混乱</span><span class="slide-number" data-current="5" data-total="22"></span></div>
+  <aside class="notes"><p>这页改成交互检查表。讲课时可以让学员逐项点击打勾，形成项目定位表。目标越清楚，后续选模型、写提示词、拆分镜都越稳定。</p></aside>
+</section>
+
+<section class="slide" data-title="目标定位表">
+  <div class="topline"><span>05 / TARGET TABLE</span><span>教案表格信息补充</span></div>
+  <p class="kicker">视频目标定位表</p>
+  <h2 class="h2">把目标写成表格，后面每一步才有判断标准。</h2>
+  <div class="table-wrap" data-anim="fade-up">
+    <table class="data-table">
+      <thead><tr><th>问题</th><th>示例回答</th><th>对后续制作的影响</th></tr></thead>
+      <tbody>
+        <tr><td>视频给谁看</td><td>短视频用户、企业客户、课程学员、电商消费者</td><td>决定信息密度、视觉风格和讲述语气</td></tr>
+        <tr><td>视频用在哪里</td><td>抖音、小红书、视频号、官网、课程页、朋友圈</td><td>决定横竖屏比例、节奏和字幕策略</td></tr>
+        <tr><td>视频想传递什么</td><td>高级感、科技感、治愈感、专业感、文化感</td><td>决定光线、色彩、音乐和镜头运动</td></tr>
+        <tr><td>视频主体是什么</td><td>人物、产品、场景、企业空间、课程内容</td><td>决定是否需要人物/产品/场景关键帧</td></tr>
+        <tr><td>最终要不要加字幕</td><td>是 / 否</td><td>决定画面留白与构图安全区</td></tr>
+        <tr><td>最终要不要加 LOGO</td><td>是 / 否</td><td>决定后期叠加，不建议直接让模型生成 LOGO</td></tr>
+        <tr><td>视频横屏还是竖屏</td><td>16:9 / 9:16</td><td>决定所有图片、视频节点的比例一致性</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deck-footer"><span>先有定位，再有提示词</span><span class="slide-number" data-current="6" data-total="22"></span></div>
+  <aside class="notes"><p>这一页把教案中的目标定位表补回来，并加了第三列说明它对后续制作的影响。讲课时可以直接按表格逐项解释。</p></aside>
+</section>
+
+<section class="slide" data-title="选题定位">
+  <div class="topline"><span>05 / STEP 02</span><span>点击案例切换建议</span></div>
+  <p class="kicker">第二步：选题定位</p>
+  <h2 class="h2">好选题要同时适合 AI 生成和目标用户观看。</h2>
+  <div class="layout-two">
+    <div class="image-stage">
+      <img id="topicImg" src="images/case-skincare.png" alt="选题案例图">
+      <div class="overlay-note"><b id="topicTitle">护肤品产品广告</b><p class="dim" id="topicText">中等难度。推荐先生成产品关键帧，再用图生视频保持外观稳定。</p></div>
+    </div>
+    <div>
+      <div class="tab-row">
+        <button class="tab-btn active" data-topic="skincare">护肤品广告</button>
+        <button class="tab-btn" data-topic="jiangnan">江南文旅</button>
+        <button class="tab-btn" data-topic="studio">口播背景</button>
+        <button class="tab-btn" data-topic="cafe">咖啡馆生活方式</button>
+      </div>
+      <div class="info-grid" style="grid-template-columns:1fr 1fr">
+        <div class="card good"><b>适合 AI 的特点</b><p class="dim">主体明确、动作简单、场景清楚、时长较短、风格明确、不依赖精准文字。</p></div>
+        <div class="card bad"><b>新手要避开</b><p class="dim">多人复杂对话、激烈打斗、精密手部操作、严格 LOGO 广告、长剧情连续视频。</p></div>
+      </div>
+      <div class="principle">第一次做完整项目，优先选择产品广告、口播背景、文旅宣传或企业宣传。</div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Topic Fit = AI Feasibility × Audience Value</span><span class="slide-number" data-current="7" data-total="22"></span></div>
+  <aside class="notes"><p>这页通过按钮切换不同选题，学员可以直观看到不同类型的生成策略。不是所有题材都适合新手直接做，越复杂的动作和连续剧情，越需要拆镜头和参考图。</p></aside>
+</section>
+
+<section class="slide" data-title="选题适配表">
+  <div class="topline"><span>06 / TOPIC FIT TABLE</span><span>教案表格信息补充</span></div>
+  <p class="kicker">适合 AI 视频的选题特点</p>
+  <h2 class="h2">先判断“能不能稳定生成”，再判断“值不值得生成”。</h2>
+  <div class="table-wrap" data-anim="fade-up">
+    <table class="data-table">
+      <thead><tr><th>特点</th><th>说明</th><th>提示词写法提醒</th></tr></thead>
+      <tbody>
+        <tr><td>主体明确</td><td>有清楚的人物、产品或场景</td><td>把主体名称、位置、外观写清楚</td></tr>
+        <tr><td>动作简单</td><td>不依赖复杂互动或高难度动作</td><td>一个镜头只写一个主要动作</td></tr>
+        <tr><td>场景清楚</td><td>能用文字或图片明确描述</td><td>加入时间、空间、光线和氛围</td></tr>
+        <tr><td>时长较短</td><td>适合 5-15 秒单镜头或多镜头组合</td><td>长视频拆成多个短镜头</td></tr>
+        <tr><td>风格明确</td><td>商业、文旅、科技、治愈等方向清楚</td><td>风格词不要互相冲突</td></tr>
+        <tr><td>不依赖精准文字</td><td>字幕、LOGO、品牌名可以后期添加</td><td>提示词里明确“不出现文字水印”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deck-footer"><span>主体清楚、动作简单、场景明确，更容易稳定出片</span><span class="slide-number" data-current="8" data-total="22"></span></div>
+  <aside class="notes"><p>这一页补回教案中的选题特点表。重点提醒学员：AI 视频不是所有题材都同等适合，越明确、越短、越简单，越容易稳定。</p></aside>
+</section>
+
+<section class="slide" data-title="选题风险表">
+  <div class="topline"><span>07 / RISK TABLE</span><span>不适合新手直接做的选题</span></div>
+  <p class="kicker">选题风险清单</p>
+  <h2 class="h2">这些题材不是不能做，而是不适合第一次直接做完整项目。</h2>
+  <div class="table-wrap" data-anim="fade-up">
+    <table class="data-table">
+      <thead><tr><th>选题</th><th>主要难点</th><th>更稳妥的处理方式</th></tr></thead>
+      <tbody>
+        <tr><td>多人复杂对话短剧</td><td>角色一致性和口型难控制</td><td>拆镜头，先做人设参考图，后期配音</td></tr>
+        <tr><td>激烈打斗动作片</td><td>肢体容易变形，动作连续性差</td><td>降低动作复杂度，改成氛围镜头或局部镜头</td></tr>
+        <tr><td>精密产品操作演示</td><td>手部和产品细节容易异常</td><td>用真实素材或关键帧，AI 只做背景和氛围</td></tr>
+        <tr><td>复杂机械结构拆解</td><td>结构稳定性要求高</td><td>用图文动画或后期剪辑表达结构</td></tr>
+        <tr><td>严格品牌 LOGO 广告</td><td>LOGO 和文字不稳定</td><td>LOGO 与文字后期添加</td></tr>
+        <tr><td>长剧情连续视频</td><td>镜头连续性难控制</td><td>拆成短镜头并建立角色/场景参考库</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deck-footer"><span>复杂题材先拆解，再生成</span><span class="slide-number" data-current="9" data-total="22"></span></div>
+  <aside class="notes"><p>这一页把教案里的风险选题表补回来。目的是帮助学员降低第一次完整项目的失败率。</p></aside>
+</section>
+
+<section class="slide" data-title="编写脚本">
+  <div class="topline"><span>06 / STEP 03</span><span>脚本要有画面感</span></div>
+  <p class="kicker">第三步：编写脚本</p>
+  <h2 class="h2">AI 视频脚本不是越长越好，而是要把画面顺序写清楚。</h2>
+  <div class="layout-two wide-left">
+    <div>
+      <div class="compare">
+        <div class="panel bad"><h3>弱脚本</h3><div class="prompt-box">高级、好看、有质感的产品广告。</div></div>
+        <div class="panel good"><h3>强脚本</h3><div class="prompt-box">柔和晨光照在浅色大理石台面上，一款白色护肤品静静摆放，镜头缓慢靠近，瓶身高光逐渐清晰。</div></div>
+      </div>
+      <div class="button-row">
+        <button class="action" data-open-modal="modal-skincare">打开产品广告完整提示词</button>
+        <button class="action" data-open-modal="modal-jiangnan">打开文旅宣传完整提示词</button>
+      </div>
+    </div>
+    <div class="image-stage"><img src="images/case-skincare.png" alt="产品广告图"><div class="overlay-note"><b>脚本要落到可见画面</b><p class="dim">主体、位置、光线、镜头运动、限制词，都要写进脚本或提示词。</p></div></div>
+  </div>
+  <div class="deck-footer"><span>不要只写“高级”“好看”，要写清楚画面发生了什么</span><span class="slide-number" data-current="10" data-total="22"></span></div>
+  <aside class="notes"><p>脚本的重点是画面顺序。弱脚本只给抽象形容词，强脚本会写清楚环境、主体、位置、光线和镜头运动。AI 视频脚本不是文学性第一，而是可生成性第一。</p></aside>
+</section>
+
+<section class="slide" data-title="拆分分镜">
+  <div class="topline"><span>07 / STEP 04</span><span>一个镜头，一个任务，一个提示词</span></div>
+  <p class="kicker">第四步：拆分分镜</p>
+  <h2 class="h2">咖啡馆生活方式短片：5 个镜头，5 条专业提示词。</h2>
+  <div class="story-layout">
+    <div class="story-list">
+      <button class="story-btn active" data-story="1">镜头 1｜建立环境<span>清晨咖啡馆靠窗区域</span></button>
+      <button class="story-btn" data-story="2">镜头 2｜展示主体<span>咖啡杯特写，热气上升</span></button>
+      <button class="story-btn" data-story="3">镜头 3｜强化氛围<span>书本、桌面、窗边光影</span></button>
+      <button class="story-btn" data-story="4">镜头 4｜展示细节<span>热气、光线、微距质感</span></button>
+      <button class="story-btn" data-story="5">镜头 5｜情绪收尾<span>左侧主体，右侧留白</span></button>
+    </div>
+    <div class="stage-card panel">
+      <img id="storyImg" src="images/story-cafe-01.png" alt="分镜图">
+      <div class="stage-info">
+        <h3 id="storyTitle">镜头 1｜建立环境</h3>
+        <p id="storyDesc">交代空间、时间和整体情绪，让观众知道故事发生在哪里。</p>
+        <div class="md-prompt" id="storyPrompt">16:9，8秒，清晨咖啡馆靠窗区域，温暖自然光从窗外照入，木质桌面在前景，空间安静干净，没有人物，镜头缓慢向前推进，治愈生活方式广告风格，真实摄影质感，不出现文字、LOGO、水印。</div>
+      </div>
+    </div>
+  </div>
+  <div class="principle">分镜原则：一个镜头只完成一个任务；失败时只重做失败镜头，不要整条重来。</div>
+  <div class="deck-footer"><span>Storyboard makes failure local</span><span class="slide-number" data-current="11" data-total="22"></span></div>
+  <aside class="notes"><p>这一页把咖啡馆案例拆成五个镜头。虽然示意图来自同一个视觉方向，但每个镜头的任务不同：建立环境、展示主体、强化氛围、展示细节、情绪收尾。</p></aside>
+</section>
+
+<section class="slide" data-title="关键帧">
+  <div class="topline"><span>08 / STEP 05</span><span>先图后视频更稳定</span></div>
+  <div class="key-layout">
+    <div>
+      <p class="kicker">第五步：制作关键帧</p>
+      <h2 class="h2">商业交付项目，尽量先做关键帧。</h2>
+      <div class="key-list">
+        <button class="key-btn active" data-keycase="person">人物关键帧<span>固定人物形象、服装、表情</span></button>
+        <button class="key-btn" data-keycase="product">产品关键帧<span>固定产品外观、构图、光线</span></button>
+        <button class="key-btn" data-keycase="scene">场景关键帧<span>固定空间、背景、氛围</span></button>
+        <button class="key-btn" data-keycase="closing">收尾关键帧<span>方便后期加文字、LOGO、标题</span></button>
+      </div>
+    </div>
+    <div class="stage-card panel">
+      <img id="keyImg" src="images/key-person.png" alt="关键帧案例图">
+      <div class="stage-info">
+        <h3 id="keyTitle">人物关键帧</h3>
+        <p id="keyDesc">用于保持角色长相、服装、姿态和情绪一致。</p>
+        <div class="md-prompt" id="keyPrompt">16:9，半身构图，年轻专业女性内容创作者坐在明亮极简摄影棚中，服装统一，表情自然亲和，柔和自然光，背景干净，真实摄影质感，用作人物一致性参考关键帧；不出现文字、LOGO、水印。</div>
+      </div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Keyframe First, Motion Second</span><span class="slide-number" data-current="12" data-total="22"></span></div>
+  <aside class="notes"><p>关键帧解决的是稳定性问题。产品广告、人物视频、口播背景、企业宣传都非常依赖构图和主体稳定。图片满意后再生成视频，成本更低，也更适合交付。</p></aside>
+</section>
+
+<section class="slide" data-title="生成方式">
+  <div class="topline"><span>09 / STEP 06</span><span>点击切换生成方式</span></div>
+  <p class="kicker">第六步：选择生成方式</p>
+  <h2 class="h2">想快，用文生视频；想稳，用图生视频；想交付，优先先图后视频。</h2>
+  <div class="tab-row">
+    <button class="tab-btn active" data-mode="text">文生视频</button>
+    <button class="tab-btn" data-mode="image">图生视频</button>
+    <button class="tab-btn" data-mode="ref">参考素材生成</button>
+  </div>
+  <div class="detail-stage">
+    <div class="image-stage"><img id="modeImg" src="images/case-jiangnan.png" alt="生成方式案例图"><div class="overlay-note"><b id="modeTitle">文生视频</b><p class="dim" id="modeText">适合快速试想法、简单空镜和创意探索；优点是快速灵活，风险是随机性较强。</p></div></div>
+    <div>
+      <div class="prompt-box" id="modePrompt">提示词示例：清晨薄雾中的江南古镇远景，白墙黛瓦沿河而建，河面平静，远处有石桥和晨雾，镜头缓慢向前推进，东方美学电影感，8秒，16:9，不要现代建筑，不要拥挤人群，不要文字水印。</div>
+      <div class="principle">每次选择生成方式，都要问：我现在更需要速度，还是更需要稳定？</div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Generation Mode Decision</span><span class="slide-number" data-current="13" data-total="22"></span></div>
+  <aside class="notes"><p>这一页通过按钮切换三种生成方式。文生视频适合探索，图生视频适合稳定和交付，参考素材生成适合已有角色、产品或场景素材的项目。</p></aside>
+</section>
+
+<section class="slide" data-title="生成方式对照表">
+  <div class="topline"><span>10 / MODE TABLE</span><span>文生、图生、参考素材生成</span></div>
+  <p class="kicker">生成方式选择表</p>
+  <h2 class="h2">选择生成方式时，同时看速度、稳定性和交付要求。</h2>
+  <div class="table-wrap" data-anim="fade-up">
+    <table class="data-table">
+      <thead><tr><th>生成方式</th><th>适合场景</th><th>优点</th><th>风险</th><th>推荐任务</th></tr></thead>
+      <tbody>
+        <tr><td>文生视频</td><td>快速试想法、简单空镜、创意探索</td><td>快速、灵活</td><td>随机性较强</td><td>试一个新创意、文旅空镜</td></tr>
+        <tr><td>图生视频</td><td>产品广告、人物一致性、口播背景、商业交付</td><td>稳定、可控</td><td>需要先准备参考图</td><td>产品图 + 图生视频、人物参考图 + 图生视频</td></tr>
+        <tr><td>参考素材生成视频</td><td>角色、场景、产品已有素材时</td><td>更接近目标画面</td><td>对参考图质量要求高</td><td>企业宣传、商业交付、已有品牌资产项目</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="principle">选择原则：想快，用文生视频；想稳，用图生视频；想交付，优先先图后视频。</div>
+  <div class="deck-footer"><span>想快 / 想稳 / 想交付</span><span class="slide-number" data-current="14" data-total="22"></span></div>
+  <aside class="notes"><p>这一页补回教案中的文生视频和图生视频选择表，并增加参考素材生成。这样学员可以根据任务类型直接选择生成方式。</p></aside>
+</section>
+
+<section class="slide" data-title="检查与修正">
+  <div class="topline"><span>10 / STEP 07</span><span>观察、诊断、一次只改一个问题</span></div>
+  <p class="kicker">第七步：检查结果与失败修正</p>
+  <h2 class="h2">生成后不要只说“好不好看”，要按标准检查。</h2>
+  <div class="balanced-two">
+    <div class="panel equal-panel">
+      <h3>视频检查表</h3>
+      <div class="table-wrap" style="box-shadow:none;margin-top:14px">
+        <table class="data-table">
+          <thead><tr><th>检查项</th><th>判断标准</th></tr></thead>
+          <tbody>
+            <tr><td>主体是否明确</td><td>人物、产品或场景是否清楚</td></tr>
+            <tr><td>场景是否符合预期</td><td>是否是目标场景</td></tr>
+            <tr><td>动作是否自然</td><td>是否稳定、不过度变形</td></tr>
+            <tr><td>镜头是否正确</td><td>是否符合推镜、跟拍或固定镜头</td></tr>
+            <tr><td>是否可用于成片</td><td>是否能作为最终素材</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel equal-panel">
+      <h3>版本迭代建议</h3>
+      <div class="info-grid" style="grid-template-columns:1fr">
+        <div class="card"><b>v01</b><p class="dim">测试主体和场景。</p></div>
+        <div class="card"><b>v02</b><p class="dim">加入镜头和动作。</p></div>
+        <div class="card"><b>v03</b><p class="dim">加入风格和限制词。</p></div>
+        <div class="card"><b>v04</b><p class="dim">改用图生视频或参考图。</p></div>
+      </div>
+      <div class="mini-note"><b>修正原则：</b>一次只修改一个主要问题；不要每次完全重写提示词；保留成功版本；连续失败时换模型或换生成方式。</div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Observe → Diagnose → Change One Thing</span><span class="slide-number" data-current="15" data-total="22"></span></div>
+  <aside class="notes"><p>这一页也是交互检查表。每个检查项可以点击打勾。修正时最重要的是一次只改一个主要问题，否则你不知道下一版变好是因为哪一项。</p></aside>
+</section>
+
+<section class="slide" data-title="音频与交付">
+  <div class="topline"><span>11 / STEP 08-09</span><span>声音设计与项目整理</span></div>
+  <p class="kicker">第八、九步：配音、音乐与成片交付</p>
+  <h2 class="h2">生成完不是结束，整理成项目才算完成。</h2>
+  <div class="layout-two">
+    <div class="panel">
+      <h3>常见音频类型</h3>
+      <div class="sound-grid" style="grid-template-columns:1fr 1fr">
+        <div class="card sound-card"><b>旁白配音</b><p>产品介绍、文旅介绍、课程宣传。</p></div>
+        <div class="card sound-card"><b>背景音乐</b><p>营造情绪和节奏。</p></div>
+        <div class="card sound-card"><b>环境音效</b><p>咖啡馆、海浪、风声、城市氛围。</p></div>
+        <div class="card sound-card"><b>品牌提示音</b><p>片头片尾使用。</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>推荐命名方式</h3>
+      <div class="prompt-box">项目：AI_ProductAd_Skincare_v01<br>关键帧：KF_01_Product_16x9<br>视频镜头：VID_01_ProductPush_16x9<br>音乐：BGM_ProductAd_v01<br>配音：VO_ProductAd_v01<br>最终成片：Final_ProductAd_16x9_v01</div>
+      <div class="button-row"><button class="action" data-open-modal="modal-audio">查看音频提示词示例</button></div>
+    </div>
+  </div>
+  <div class="deck-footer"><span>Final + No Subtitle + Storyboard + Prompt Doc + Audio</span><span class="slide-number" data-current="16" data-total="22"></span></div>
+  <aside class="notes"><p>成片交付不仅是导出一个视频。应该保留最终成片、无字幕版、带字幕版、关键帧、分镜表、提示词文档和音频文件。这样才具备项目管理能力。</p></aside>
+</section>
+
+<section class="slide" data-title="成片整理表">
+  <div class="topline"><span>12 / DELIVERY TABLE</span><span>教案表格信息补充</span></div>
+  <p class="kicker">成片整理与交付表</p>
+  <h2 class="h2">生成完图片、视频和音频后，要整理成完整项目。</h2>
+  <div class="table-wrap" data-anim="fade-up">
+    <table class="data-table">
+      <thead><tr><th>交付内容</th><th>说明</th><th>推荐命名</th></tr></thead>
+      <tbody>
+        <tr><td>最终成片</td><td>可发布版本</td><td>Final_ProductAd_16x9_v01</td></tr>
+        <tr><td>无字幕版本</td><td>方便二次编辑</td><td>Final_ProductAd_NoSub_16x9_v01</td></tr>
+        <tr><td>带字幕版本</td><td>可直接发布</td><td>Final_ProductAd_Sub_16x9_v01</td></tr>
+        <tr><td>关键帧图片</td><td>可做封面和海报</td><td>KF_01_Product_16x9</td></tr>
+        <tr><td>分镜表</td><td>说明视频结构</td><td>Storyboard_ProductAd_v01</td></tr>
+        <tr><td>提示词文档</td><td>方便复用</td><td>Prompt_ProductAd_v01</td></tr>
+        <tr><td>音频文件</td><td>背景音乐或旁白</td><td>BGM_ProductAd_v01 / VO_ProductAd_v01</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deck-footer"><span>即使只是课程练习，也要按项目交付方式整理</span><span class="slide-number" data-current="17" data-total="22"></span></div>
+  <aside class="notes"><p>这一页补回交付表。整理能力也是 AI 视频生产能力的一部分，尤其是商业项目，不能只有最终视频，还要留出素材、分镜和提示词文档。</p></aside>
+</section>
+
+<section class="slide" data-title="微墨工作流">
+  <div class="topline"><span>12 / WEIMO WORKFLOW</span><span>已重新核实连线：主流程 + 反馈回路</span></div>
+  <p class="kicker">微墨平台中的正确工作流</p>
+  <h2 class="h2">主流程从表格到图片、视频、音频，检查失败后回到对应节点修正。</h2>
+  <div class="workflow-clean">
+    <div class="workflow-row">
+      <div class="wf-card"><b>1 新建视频项目</b><span>建立项目空间和命名规则</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>2 AI 表格节点</b><span>选题表、脚本表、分镜表、提示词表</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>3 AI 图片节点</b><span>生成关键帧、场景图、产品图、人物图</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>4 AI 视频节点</b><span>按镜头生成文生视频或图生视频</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>5 AI 音频节点</b><span>生成旁白、背景音乐、环境音效</span></div>
+    </div>
+    <div class="wf-down">↓</div>
+    <div class="workflow-row bottom">
+      <div class="wf-card review"><b>检查失败？</b><span>结构问题回表格；画面问题回图片/视频；声音问题回音频</span></div>
+      <div class="wf-arrow red">↺</div>
+      <div class="wf-card"><b>6 素材整理</b><span>筛选可用版本，统一命名，保留提示词</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>7 剪辑合成</b><span>镜头排序、字幕、LOGO、调色、音画同步</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-card"><b>8 导出交付</b><span>成片、无字幕版、素材包、分镜表、提示词文档</span></div>
+    </div>
+    <div class="feedback-note">正确反馈回路：检查失败后不要从头重来。结构错，回 AI 表格节点；画面错，回 AI 图片或 AI 视频节点；声音错，回 AI 音频节点。</div>
+  </div>
+  <div class="deck-footer"><span>蓝色：主流程；红色虚线：失败修正反馈回路</span><span class="slide-number" data-current="18" data-total="22"></span></div>
+  <aside class="notes"><p>这一页已重新核实工作流。主流程是：新建项目、AI 表格、AI 图片、AI 视频、AI 音频、素材整理、剪辑合成、导出交付。检查失败不是乱连，而是结构问题回表格，画面问题回图片或视频节点。</p></aside>
+</section>
+
+<section class="slide" data-title="护肤品案例">
+  <div class="topline"><span>13 / CASE A</span><span>点击按钮查看提示词</span></div>
+  <p class="kicker">完整流程案例 01</p>
+  <h2 class="h2">护肤品广告：先关键帧，再图生视频。</h2>
+  <div class="case-layout">
+    <div class="panel">
+      <h3>项目定位</h3>
+      <div class="case-meta">
+        <div><span>视频比例</span><span>16:9</span></div>
+        <div><span>视频时长</span><span>15-20 秒</span></div>
+        <div><span>视频风格</span><span>高级商业产品广告</span></div>
+        <div><span>生成方式</span><span>先关键帧，再图生视频</span></div>
+      </div>
+      <div class="prompt-list">
+        <button class="action" data-open-modal="modal-skincare">关键帧提示词</button>
+        <button class="action" data-open-modal="modal-skincare-video">图生视频提示词</button>
+      </div>
+    </div>
+    <div class="image-stage"><img src="images/case-skincare.png" alt="护肤品广告案例"><div class="overlay-note"><b>镜头结构</b><p class="dim">大理石台面建立质感 → 瓶身特写展示主体 → 光影变化强化细节 → 留白收尾方便加标题。</p></div></div>
+  </div>
+  <div class="deck-footer"><span>Product Ad = Keyframe Stability + Gentle Motion</span><span class="slide-number" data-current="19" data-total="22"></span></div>
+  <aside class="notes"><p>护肤品广告最怕产品外观不稳定，所以先做关键帧。图生视频提示词必须强调保持瓶身形状、颜色、位置、构图不变。镜头运动要克制，缓慢推进即可。</p></aside>
+</section>
+
+<section class="slide" data-title="江南文旅案例">
+  <div class="topline"><span>14 / CASE B</span><span>多个空镜组合氛围</span></div>
+  <p class="kicker">完整流程案例 02</p>
+  <h2 class="h2">江南古镇文旅：用多个空镜组合出东方美学氛围。</h2>
+  <div class="case-layout">
+    <div class="panel">
+      <h3>项目定位</h3>
+      <div class="case-meta">
+        <div><span>视频比例</span><span>16:9</span></div>
+        <div><span>视频时长</span><span>20-30 秒</span></div>
+        <div><span>视频风格</span><span>东方美学电影感</span></div>
+        <div><span>生成方式</span><span>分镜生成</span></div>
+      </div>
+      <div class="prompt-list">
+        <button class="action" data-open-modal="modal-jiangnan">镜头提示词</button>
+        <button class="action" data-open-modal="modal-audio">音乐提示词</button>
+      </div>
+    </div>
+    <div class="image-stage"><img src="images/case-jiangnan.png" alt="江南古镇文旅案例"><div class="overlay-note"><b>镜头结构</b><p class="dim">清晨远景建立氛围 → 小船经过展示空间 → 石桥木窗补充细节 → 全景拉远情绪收尾。</p></div></div>
+  </div>
+  <div class="deck-footer"><span>Tourism Video = Atmosphere + Slow Lens + Regional Detail</span><span class="slide-number" data-current="20" data-total="22"></span></div>
+  <aside class="notes"><p>文旅宣传不要追求复杂动作，而是追求氛围、空间和节奏。每个镜头都可以很简单，关键是风格统一、镜头缓慢、声音舒缓。</p></aside>
+</section>
+
+<section class="slide" data-title="课堂练习">
+  <div class="topline"><span>15 / PRACTICE</span><span>所有项目可点击打勾</span></div>
+  <p class="kicker">课堂练习</p>
+  <h2 class="h2">用一张项目画布，走完从选题到生成方式的前半程。</h2>
+  <div class="practice-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="panel"><h3>项目定位</h3><div class="checklist"><div class="check-row"><button></button><span>选择项目方向</span></div><div class="check-row"><button></button><span>填写目标用户</span></div><div class="check-row"><button></button><span>确定发布平台</span></div><div class="check-row"><button></button><span>选择视频比例</span></div></div></div>
+    <div class="panel"><h3>脚本与分镜</h3><div class="checklist"><div class="check-row"><button></button><span>写开头画面</span></div><div class="check-row"><button></button><span>写主体画面</span></div><div class="check-row"><button></button><span>写细节画面</span></div><div class="check-row"><button></button><span>拆成 4 个镜头</span></div></div></div>
+    <div class="panel"><h3>生成策略</h3><div class="checklist"><div class="check-row"><button></button><span>判断是否需要关键帧</span></div><div class="check-row"><button></button><span>选择文生或图生</span></div><div class="check-row"><button></button><span>记录失败问题</span></div><div class="check-row"><button></button><span>写下一步优化方向</span></div></div></div>
+  </div>
+  <div class="principle">练习目标不是马上做出最漂亮的视频，而是把完整流程填完。</div>
+  <div class="deck-footer"><span>Project direction → positioning table → script → storyboard → generation mode</span><span class="slide-number" data-current="21" data-total="22"></span></div>
+  <aside class="notes"><p>课堂练习页保留大量可点击勾选项。学员可以选择一个方向，逐步填写项目定位、脚本、分镜和生成策略。做完这张画布，就完成了本讲的核心训练。</p></aside>
+</section>
+
+<section class="slide" data-title="小结">
+  <div class="topline"><span>16 / SUMMARY</span><span>完整项目意识</span></div>
+  <p class="kicker">本讲小结</p>
+  <h2 class="h2">AI 视频生成不是“写一句话等结果”，而是一个完整生产流程。</h2>
+  <div class="photo-grid">
+    <div class="photo-card card"><img src="images/case-skincare.png" alt=""><div class="caption">产品广告：先图后视频</div></div>
+    <div class="photo-card card"><img src="images/case-jiangnan.png" alt=""><div class="caption">文旅宣传：多空镜组合</div></div>
+    <div class="photo-card card"><img src="images/case-studio-bg.png" alt=""><div class="caption">口播背景：干净留白</div></div>
+    <div class="photo-card card"><img src="images/case-cafe.png" alt=""><div class="caption">生活方式：声画一体</div></div>
+  </div>
+  <div class="summary-grid">
+    <div class="card summary-card"><span class="num">01</span><b>定目标</b><p>给谁看、用在哪里、传递什么。</p></div>
+    <div class="card summary-card"><span class="num">02</span><b>写脚本</b><p>把画面顺序和旁白逻辑写清楚。</p></div>
+    <div class="card summary-card"><span class="num">03</span><b>拆分镜</b><p>一个镜头，一个任务，一个提示词。</p></div>
+    <div class="card summary-card"><span class="num">04</span><b>做关键帧</b><p>先让画面稳定，再让它动起来。</p></div>
+    <div class="card summary-card"><span class="num">05</span><b>成交付</b><p>音频、命名、版本和提示词都要整理。</p></div>
+  </div>
+  <div class="deck-footer"><span>第7讲进入提示词与分镜实操</span><span class="slide-number" data-current="22" data-total="22"></span></div>
+  <aside class="notes"><p>最后用四张案例图回收本讲内容。真正稳定的做法是：先定目标，再写脚本；先拆分镜，再做关键帧；先图后视频，最后整理成交付作品。</p></aside>
+</section>
+
+</div>
+
+<div class="modal" id="modal-enterprise-av">
+  <div class="modal-card">
+    <div class="modal-head"><h3>科技企业宣传片｜声画一体 Markdown 提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-enterprise-av.png" alt="科技企业宣传片声画案例">
+    <div class="md-prompt">## 科技企业宣传片声画一体提示词
+
+**画面 / Video**
+- 16:9，8 秒，现代科技公司玻璃中庭，明亮自然光，空间干净开阔。
+- 镜头从低速广角推进到中景，体现企业空间、秩序感和专业可信。
+- 允许远处出现轻微虚化员工剪影，但不要出现清晰人脸、具体文字、LOGO。
+
+**配音 / Voice Over**
+- 声线：稳重、清晰、专业，语速中等偏慢。
+- 文案方向：技术让复杂流程变得清晰，让创意更快变成可交付成果。
+
+**音乐 / BGM**
+- 科技感、商务、温和向上；低频铺底 + 轻电子律动。
+- 情绪专业可信，不抢配音。
+
+**音效 / SFX**
+- 轻微空间环境声、柔和转场声、低频科技氛围音。
+- 镜头推进时加入极轻 whoosh，保持高级克制。</div>
+  </div>
+</div>
+
+<div class="modal" id="modal-target-table">
+  <div class="modal-card">
+    <div class="modal-head"><h3>视频目标定位表</h3><button class="modal-close">×</button></div>
+    <div class="table-wrap" style="box-shadow:none;margin-top:12px"><table class="data-table"><thead><tr><th>问题</th><th>示例回答</th></tr></thead><tbody><tr><td>视频给谁看</td><td>短视频用户、企业客户、课程学员、电商消费者</td></tr><tr><td>视频用在哪里</td><td>抖音、小红书、视频号、官网、课程页、朋友圈</td></tr><tr><td>视频想传递什么</td><td>高级感、科技感、治愈感、专业感、文化感</td></tr><tr><td>视频主体是什么</td><td>人物、产品、场景、企业空间、课程内容</td></tr><tr><td>是否需要字幕 / LOGO</td><td>建议后期添加，画面提前留白</td></tr><tr><td>横屏还是竖屏</td><td>16:9 / 9:16</td></tr></tbody></table></div>
+  </div>
+</div>
+<div class="modal" id="modal-skincare">
+  <div class="modal-card">
+    <div class="modal-head"><h3>护肤品广告｜专业 Markdown 提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-skincare.png" alt="护肤品广告关键帧">
+    <div class="md-prompt">## 护肤品广告关键帧提示词
+
+**项目目标**
+- 用于高端护肤品 15-20 秒商业广告的主视觉关键帧。
+- 画面要稳定、干净、高级，方便后续图生视频和后期加字。
+
+**画面主体**
+- 一款白色高端护肤品瓶身，瓶身完整清晰，位于画面视觉中心。
+- 产品形状、颜色、比例保持真实，不出现变形、破损或多余瓶身。
+
+**场景与构图**
+- 浅色大理石台面，背景干净简约，少量虚化绿植作为层次。
+- 16:9 横屏，产品居中偏下，顶部和右侧保留安全空间用于后期标题。
+
+**镜头与光线**
+- 真实商业产品摄影风格，柔和自然光从左侧照入。
+- 瓶身边缘有细腻高光，背景保持浅景深，不抢主体。
+
+**限制词**
+- 不添加文字，不出现 LOGO，不出现水印。
+- 不改变产品外观，不生成多余产品，不出现手部或人物。</div>
+  </div>
+</div>
+<div class="modal" id="modal-skincare-video">
+  <div class="modal-card">
+    <div class="modal-head"><h3>护肤品图生视频｜专业 Markdown 提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-skincare.png" alt="护肤品图生视频参考图">
+    <div class="md-prompt">## 护肤品图生视频提示词
+
+**参考图保持**
+- 严格保持参考图中的护肤品外观、瓶身形状、颜色、位置、构图和背景不变。
+- 产品始终位于画面中央，不移动、不旋转、不变形。
+
+**镜头运动**
+- 8 秒，16:9，镜头缓慢向前推进，推进速度稳定。
+- 产品表面出现轻微柔和高光变化，背景保持干净简约。
+
+**商业质感**
+- 真实商业产品广告风格，浅色大理石台面，柔和自然光，高级、干净、克制。
+
+**限制词**
+- 不添加文字，不添加 LOGO，不添加水印。
+- 不改变产品形状，不出现多余瓶子，不出现手部或人物。</div>
+  </div>
+</div>
+<div class="modal" id="modal-jiangnan">
+  <div class="modal-card">
+    <div class="modal-head"><h3>江南古镇文旅｜专业 Markdown 提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-jiangnan.png" alt="江南古镇文旅关键帧">
+    <div class="md-prompt">## 江南古镇文旅宣传镜头提示词
+
+**项目目标**
+- 用于 20-30 秒江南古镇文旅宣传片的开场镜头。
+- 重点营造东方美学、清晨薄雾、安静悠远的地域氛围。
+
+**画面主体**
+- 清晨薄雾中的江南古镇远景，白墙黛瓦沿河而建。
+- 河面平静，远处有石桥，小船缓慢经过河道。
+
+**镜头与节奏**
+- 8 秒，16:9，固定中景或缓慢向前推进。
+- 镜头节奏舒缓，画面稳定，不做快速运动。
+
+**风格与光线**
+- 东方美学电影感，柔和晨光，低饱和色彩，水面倒影清晰。
+- 空气中有轻微雾气，但主体建筑仍可辨认。
+
+**限制词**
+- 不要现代建筑，不要拥挤人群，不要商业招牌。
+- 不要文字、水印、乱码字幕，不要过度奇幻化。</div>
+  </div>
+</div>
+<div class="modal" id="modal-studio">
+  <div class="modal-card">
+    <div class="modal-head"><h3>口播背景关键帧提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-studio-bg.png" alt="口播背景">
+    <div class="prompt-box">现代科技感办公室背景，桌面整洁，笔记本电脑放在画面左侧，落地窗外城市景观虚化，背景有柔和蓝色灯光，画面右侧有大面积干净留白，真实摄影质感，高清，16:9，不出现人物，不出现具体文字，不出现水印。</div>
+  </div>
+</div>
+
+<div class="modal" id="modal-cafe">
+  <div class="modal-card">
+    <div class="modal-head"><h3>咖啡馆生活方式提示词</h3><button class="modal-close">×</button></div>
+    <img src="images/case-cafe.png" alt="咖啡馆生活方式">
+    <div class="prompt-box">清晨咖啡馆靠窗桌面，一杯咖啡冒出轻微热气，旁边放着打开的书本，温暖阳光照入，画面安静治愈，适合作为生活方式短视频背景，16:9，不出现人物，不添加文字，不要水印。</div>
+  </div>
+</div>
+
+<div class="modal" id="modal-audio">
+  <div class="modal-card">
+    <div class="modal-head"><h3>音频提示词示例</h3><button class="modal-close">×</button></div>
+    <div class="prompt-box">产品广告音乐：生成一段高级简约的产品广告背景音乐，节奏舒缓，带有轻微电子氛围，适合高端护肤品广告，时长30秒，不要人声，不要强烈鼓点。<br><br>文旅宣传音乐：生成一段东方美学风格的舒缓背景音乐，包含轻柔弦乐和淡淡国风氛围，适合江南古镇文旅宣传片，时长30秒，情绪安静悠远，不要强烈节奏，不要人声。</div>
+  </div>
+</div>
+
+<script src="assets/runtime.js"></script>
+<script>
+(function(){
+  const topicData = {
+    skincare: {img:'images/case-skincare.png', title:'护肤品产品广告', text:'中等难度。推荐先生成产品关键帧，再用图生视频保持外观稳定。'},
+    jiangnan: {img:'images/case-jiangnan.png', title:'江南古镇文旅宣传', text:'中等难度。适合拆成多个空镜，统一东方美学风格和舒缓镜头。'},
+    studio: {img:'images/case-studio-bg.png', title:'AI 知识类口播背景', text:'低到中等难度。重点是干净背景、右侧留白、不要抢口播主体。'},
+    cafe: {img:'images/case-cafe.png', title:'咖啡馆生活方式短片', text:'低难度。主体明确、动作简单，适合文生视频或先图后视频。'}
+  };
+
+  const modeData = {
+    text: {
+      img:'images/case-jiangnan.png',
+      title:'文生视频',
+      text:'适合快速试想法、简单空镜和创意探索；优点是快速灵活，风险是随机性较强。',
+      prompt:'提示词示例：清晨薄雾中的江南古镇远景，白墙黛瓦沿河而建，河面平静，远处有石桥和晨雾，镜头缓慢向前推进，东方美学电影感，8秒，16:9，不要现代建筑，不要拥挤人群，不要文字水印。'
+    },
+    image: {
+      img:'images/case-skincare.png',
+      title:'图生视频',
+      text:'适合产品广告、人物一致性、口播背景和商业交付；优点是稳定可控。',
+      prompt:'提示词示例：保持参考图中的护肤品外观、瓶身形状、颜色、位置、构图和背景不变，镜头缓慢向前推进，产品表面有柔和高光变化，8秒，16:9，不添加文字，不改变产品形状。'
+    },
+    ref: {
+      img:'images/case-studio-bg.png',
+      title:'参考素材生成',
+      text:'适合已有角色、场景、产品素材时，让结果更接近目标画面。',
+      prompt:'提示词示例：参考已有办公室背景图，保持空间结构和右侧留白，增加轻微科技感光效，画面稳定，适合后期叠加口播人物和字幕，不出现文字水印。'
+    }
+  };
+
+  const storyData = {
+    1: {img:'images/story-cafe-01.png', title:'镜头 1｜建立环境', desc:'交代空间、时间和整体情绪，让观众知道故事发生在哪里。', prompt:'16:9，8秒，清晨咖啡馆靠窗区域，温暖自然光从窗外照入，木质桌面在前景，空间安静干净，没有人物，镜头缓慢向前推进，治愈生活方式广告风格，真实摄影质感，不出现文字、LOGO、水印。'},
+    2: {img:'images/story-cafe-02.png', title:'镜头 2｜展示主体', desc:'让咖啡杯成为视觉中心，建立观众对主体的记忆。', prompt:'16:9，6秒，陶瓷咖啡杯放在靠窗木桌上，咖啡热气轻柔上升，浅景深，背景虚化，温暖晨光，镜头轻微推近，真实生活方式商业摄影质感，不出现手部、人物、文字、水印。'},
+    3: {img:'images/story-cafe-03.png', title:'镜头 3｜强化氛围', desc:'用书本、桌面和光影补充生活方式语境。', prompt:'16:9，6秒，打开的书本放在咖啡杯旁，木质桌面，窗边晨光形成柔和植物影子，画面安静治愈，镜头固定或轻微横移，浅景深，不出现人物，不出现文字或水印。'},
+    4: {img:'images/story-cafe-04.png', title:'镜头 4｜展示细节', desc:'用微距细节强化热气、光线和质感。', prompt:'16:9，5秒，咖啡热气在温暖阳光中缓慢漂浮，桌面有细腻光影和植物影，微距质感，画面抽象但真实，镜头固定，突出安静、温暖、治愈情绪，不出现文字、LOGO、水印。'},
+    5: {img:'images/story-cafe-05.png', title:'镜头 5｜情绪收尾', desc:'为后期标题和品牌信息预留干净空间。', prompt:'16:9，6秒，咖啡杯和打开的书本放在画面左三分之一，右侧保留大面积柔和留白，窗边暖光，画面安静高级，适合后期添加标题，镜头缓慢拉远，不出现人物、文字、水印。'}
+  };
+
+  const keyData = {
+    person: {img:'images/key-person.png', title:'人物关键帧', desc:'用于保持角色长相、服装、姿态和情绪一致。', prompt:'16:9，半身构图，年轻专业女性内容创作者坐在明亮极简摄影棚中，服装统一，表情自然亲和，柔和自然光，背景干净，真实摄影质感，用作人物一致性参考关键帧；不出现文字、LOGO、水印。'},
+    product: {img:'images/key-product.png', title:'产品关键帧', desc:'用于固定产品外观、材质、构图和光线。', prompt:'16:9，高端白色护肤品瓶和面霜罐摆放在浅色大理石台面上，产品形状稳定，柔和日光，细腻反光，真实商业产品摄影，背景简洁高级；不出现文字、LOGO、水印，不改变产品比例。'},
+    scene: {img:'images/key-scene.png', title:'场景关键帧', desc:'用于固定空间结构、氛围和风格。', prompt:'16:9，现代科技企业大厅，玻璃幕墙、接待区、蓝白柔和灯光，空间开阔干净，建筑结构稳定，真实摄影质感，适合作为企业宣传片场景参考；不出现可读文字、LOGO、水印。'},
+    closing: {img:'images/key-closing.png', title:'收尾关键帧', desc:'用于后期添加标题、LOGO 和行动号召。', prompt:'16:9，高端产品广告收尾画面，浅色优雅背景，右侧或中央保留大面积干净留白，轻微大理石台面和植物影子，极简高级构图；不出现实际文字、LOGO、水印。'}
+  };
+  document.querySelectorAll('.flow-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.flow-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('stepTitle').textContent = btn.dataset.stepTitle;
+      document.getElementById('stepOutput').textContent = btn.dataset.stepOutput;
+      document.getElementById('stepTip').textContent = btn.dataset.stepTip;
+    });
+  });
+
+  document.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = topicData[btn.dataset.topic];
+      document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('topicImg').src = d.img;
+      document.getElementById('topicTitle').textContent = d.title;
+      document.getElementById('topicText').textContent = d.text;
+    });
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = modeData[btn.dataset.mode];
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('modeImg').src = d.img;
+      document.getElementById('modeTitle').textContent = d.title;
+      document.getElementById('modeText').textContent = d.text;
+      document.getElementById('modePrompt').textContent = d.prompt;
+    });
+  });
+
+
+  document.querySelectorAll('[data-story]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = storyData[btn.dataset.story];
+      document.querySelectorAll('[data-story]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('storyImg').src = d.img;
+      document.getElementById('storyTitle').textContent = d.title;
+      document.getElementById('storyDesc').textContent = d.desc;
+      document.getElementById('storyPrompt').textContent = d.prompt;
+    });
+  });
+
+  document.querySelectorAll('[data-keycase]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = keyData[btn.dataset.keycase];
+      document.querySelectorAll('[data-keycase]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('keyImg').src = d.img;
+      document.getElementById('keyTitle').textContent = d.title;
+      document.getElementById('keyDesc').textContent = d.desc;
+      document.getElementById('keyPrompt').textContent = d.prompt;
+    });
+  });
+  document.querySelectorAll('.check-row button').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.check-row').classList.toggle('done'));
+  });
+
+  document.querySelectorAll('[data-open-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modal = document.getElementById(btn.dataset.openModal);
+      if (modal) modal.classList.add('open');
+    });
+  });
+
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.modal').classList.remove('open'));
+  });
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+  });
+})();
+</script>
+</body>
+</html>
